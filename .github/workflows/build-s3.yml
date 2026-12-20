@@ -1,0 +1,29 @@
+name: Build ESP32-S3 ST7789V
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+
+      - name: Build esp32-s3-n16r8-st7789v
+        run: pio run -e esp32-s3-n16r8-st7789v
+
+      - name: Upload firmware binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: bruce-esp32-s3-bin
+          path: |
+            .pio/build/esp32-s3-n16r8-st7789v/*.bin
